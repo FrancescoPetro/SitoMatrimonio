@@ -38,8 +38,11 @@
   .band-stripes { height: 14px; background: linear-gradient(90deg, var(--magenta) 0 20%, var(--yellow) 20% 40%, var(--turq) 40% 60%, var(--orange) 60% 80%, var(--lime) 80%); }
 
   nav { position: sticky; top: 0; z-index: 10; background: var(--ink); }
-  nav ul { list-style: none; display: flex; justify-content: center; gap: 1.8rem; padding: .8rem 1rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  nav ul { list-style: none; display: flex; gap: 1.8rem; padding: .8rem 1rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   nav ul::-webkit-scrollbar { display: none; }
+  /* centrata su schermi larghi, ma su telefono scorre dalla prima voce (i margini automatici non tagliano l'inizio) */
+  nav li:first-child { margin-left: auto; }
+  nav li:last-child { margin-right: auto; }
   nav a { color: #fff; text-decoration: none; font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; }
   nav a:hover { color: var(--yellow); }
 
