@@ -423,3 +423,30 @@ async function apiPost(dati) {
     form.hidden = false;
   });
 })();
+
+// ---------------- Colonna sonora: il giradischi è il pulsante play/pausa ----------------
+// I browser non permettono l'audio automatico: la musica parte solo quando l'invitato clicca.
+(function () {
+  const pulsante = document.querySelector('[data-musica]');
+  const audio = document.querySelector('[data-audio]');
+  if (!pulsante || !audio) return;
+  const etichetta = pulsante.querySelector('[data-musica-etichetta]');
+
+  function aggiorna(suona) {
+    pulsante.classList.toggle('suona', suona);
+    pulsante.setAttribute('aria-pressed', String(suona));
+    pulsante.setAttribute('aria-label', suona ? 'Metti in pausa la musica' : 'Fai partire la musica');
+    etichetta.replaceChildren(crea('span', 'icona', suona ? '❚❚' : '▶'), suona ? ' PAUSA' : ' PLAY');
+    etichetta.firstChild.setAttribute('aria-hidden', 'true');
+  }
+
+  pulsante.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().catch(() => aggiorna(false));
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', () => aggiorna(true));
+  audio.addEventListener('pause', () => aggiorna(false));
+})();

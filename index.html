@@ -55,11 +55,23 @@
   .hero .psy { font-size: clamp(1.6rem, 3.4vw, 2.4rem); color: var(--magenta); display: inline-block; transform: rotate(-3deg); text-shadow: 2px 2px 0 var(--ink); }
   .hero .info { margin-top: 1.2rem; }
 
-  .record-wrap { justify-self: center; width: min(540px, 100%); position: relative; }
-  .giradischi { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); }
-  .giradischi .disco { transform-origin: 52px 50px; animation: gira 6s linear infinite; }
-  .record-wrap:hover .giradischi .disco { animation-duration: 2s; }
+  /* il giradischi è un pulsante: il disco gira solo mentre suona la musica */
+  .record-wrap { justify-self: center; width: min(540px, 100%); position: relative; display: block; padding: 3.2rem 0 0; margin: 0; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+  .record-wrap:focus-visible { outline: 3px solid var(--magenta); outline-offset: 8px; border-radius: 10px; }
+  .giradischi { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); transition: transform .2s; }
+  .record-wrap:hover .giradischi { transform: translateY(-3px); }
+  .giradischi .disco { transform-origin: 52px 50px; animation: gira 3s linear infinite; animation-play-state: paused; }
+  .record-wrap.suona .giradischi .disco { animation-play-state: running; }
   @keyframes gira { to { transform: rotate(360deg); } }
+  /* indicazione PLAY sopra il giradischi */
+  .play-tag { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--ink); color: var(--yellow); font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: .22em;
+    padding: .45rem 1.3rem .45rem 1.1rem; border-radius: 99px; box-shadow: 4px 4px 0 var(--magenta); white-space: nowrap; animation: invito 1.6s ease-in-out infinite; }
+  .play-tag::after { content: ''; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 7px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  .play-tag .icona { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: .75rem; letter-spacing: 0; padding-left: .12rem; }
+  .record-wrap:hover .play-tag { background: var(--magenta); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  .record-wrap.suona .play-tag { animation: none; }
+  @keyframes invito { 50% { transform: translateX(-50%) translateY(-5px); } }
 
   .countdown-box { margin-top: 2rem; }
   .countdown-box p { font-size: .8rem; }
@@ -270,7 +282,7 @@
   .reveal { opacity: 0; transform: translateY(24px); transition: .8s ease; }
   .reveal.visible { opacity: 1; transform: none; }
 
-  @media (prefers-reduced-motion: reduce) { .giradischi .disco { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .giradischi .disco, .play-tag { animation: none; } }
   @media (max-width: 780px) {
     .hero, .story, .places { grid-template-columns: 1fr; }
     .hero { text-align: center; padding-top: 3rem; gap: 2rem;
@@ -311,9 +323,10 @@
       </div>
     </div>
   </div>
-  <!-- giradischi in legno visto dall'alto (disegno SVG originale) -->
-  <div class="record-wrap" aria-hidden="true">
-    <svg class="giradischi" viewBox="0 0 130 100">
+  <!-- giradischi in legno visto dall'alto (disegno SVG originale): cliccandolo parte la colonna sonora -->
+  <button class="record-wrap" type="button" data-musica aria-pressed="false" aria-label="Fai partire la musica">
+    <span class="play-tag" data-musica-etichetta><span class="icona" aria-hidden="true">▶</span> PLAY</span>
+    <svg class="giradischi" viewBox="0 0 130 100" aria-hidden="true">
       <defs>
         <linearGradient id="gdLegno" x1="0" y1="0" x2="1" y2=".35">
           <stop offset="0" stop-color="#d79a5c"/><stop offset=".5" stop-color="#c7853f"/><stop offset="1" stop-color="#b97534"/>
@@ -379,7 +392,8 @@
         <path d="M87.5 64.2 L90.5 62.4" stroke="#9a9a9a" stroke-width=".6" stroke-linecap="round"/>
       </g>
     </svg>
-  </div>
+  </button>
+  <audio data-audio src="audio/colonna-sonora.mp3" loop preload="none"></audio>
 </header>
 
 <section id="storia">
